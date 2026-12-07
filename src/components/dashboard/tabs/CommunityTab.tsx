@@ -3,12 +3,11 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Radio, Video, BookOpen, Megaphone, CalendarDays, Music, Gamepad2 } from 'lucide-react';
+import { Radio, Video, BookOpen, Megaphone, Music, Gamepad2 } from 'lucide-react';
 import LivestreamsManager from '../content/LivestreamsManager';
 import SermonsManager from '../content/SermonsManager';
 import VersesOfTheDayManager from '../content/VersesOfTheDayManager';
-import AnnouncementsManager from '../community/AnnouncementsManager';
-import EventsManager from '../content/EventsManager';
+import BulletinBoardManager from '../community/BulletinBoardManager';
 import MusicPlaylistsManager from '../content/MusicPlaylistsManager';
 import GamesManager from '../content/GamesManager';
 
@@ -28,8 +27,9 @@ const SECTIONS = [
   { value: 'livestreams', label: 'Livestream', icon: Radio },
   { value: 'sermons', label: 'Sermons', icon: Video },
   { value: 'verse', label: 'Verse', icon: BookOpen },
-  { value: 'announcements', label: 'Announcements', icon: Megaphone },
-  { value: 'events', label: 'Events', icon: CalendarDays },
+  // Announcements, events and regular posts all live in one tab; a selector in
+  // the form says which kind each item is.
+  { value: 'bulletin', label: 'Bulletin Board', icon: Megaphone },
   { value: 'music', label: 'Music', icon: Music },
   { value: 'games', label: 'Games', icon: Gamepad2 },
 ] as const;
@@ -46,14 +46,14 @@ export default function CommunityTab({ orgId }: CommunityTabProps) {
         <CardTitle>Community</CardTitle>
         <CardDescription>
           Manage everything your congregation sees in the app — livestreams, sermons,
-          verses, announcements, events, music, and games.
+          verses, the bulletin board (announcements, events and posts), music, and games.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <Tabs value={active} onValueChange={setActive} className="w-full">
-          {/* All seven icons fit across a phone in a single row, so the strip
+          {/* All six icons fit across a phone in a single row, so the strip
               never needs to scroll sideways. Labels come back at sm and up. */}
-          <TabsList className="grid grid-cols-7 gap-0.5 sm:flex sm:gap-1">
+          <TabsList className="grid grid-cols-6 gap-0.5 sm:flex sm:gap-1">
             {SECTIONS.map(({ value, label, icon: Icon }) => (
               <TabsTrigger
                 key={value}
@@ -90,12 +90,8 @@ export default function CommunityTab({ orgId }: CommunityTabProps) {
             <VersesOfTheDayManager />
           </TabsContent>
 
-          <TabsContent value="announcements" className="mt-6">
-            <AnnouncementsManager orgId={orgId} />
-          </TabsContent>
-
-          <TabsContent value="events" className="mt-6">
-            <EventsManager orgId={orgId} />
+          <TabsContent value="bulletin" className="mt-6">
+            <BulletinBoardManager orgId={orgId} />
           </TabsContent>
 
           <TabsContent value="music" className="mt-6">

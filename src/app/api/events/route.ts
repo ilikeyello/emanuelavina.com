@@ -19,6 +19,28 @@ function toImageUrls(body: { image_urls?: unknown; image_url?: unknown }): strin
     : [];
 }
 
+/** Extra dates beyond `event_date`: keep only valid ones, stored as ISO strings. */
+function toExtraDates(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is string => typeof v === 'string' && !Number.isNaN(new Date(v).getTime()))
+    .map((v) => new Date(v).toISOString());
+}
+
+/** Weekly repeat: {"type":"weekly","weekdays":[0-6,...],"until":"YYYY-MM-DD"|null}, or null for none. */
+function toRepeatRule(value: unknown) {
+  if (!value || typeof value !== 'object') return null;
+  const raw = value as { type?: unknown; weekdays?: unknown; until?: unknown };
+  if (raw.type !== 'weekly' || !Array.isArray(raw.weekdays)) return null;
+  const weekdays = Array.from(
+    new Set(raw.weekdays.filter((d): d is number => Number.isInteger(d) && d >= 0 && d <= 6))
+  ).sort((a, b) => a - b);
+  if (weekdays.length === 0) return null;
+  const until =
+    typeof raw.until === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.until) ? raw.until : null;
+  return { type: 'weekly', weekdays, until };
+}
+
 export async function GET(request: Request) {
   const { orgId } = await auth();
   if (!orgId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -56,7 +78,9 @@ export async function POST(request: Request) {
       description_es: body.description || null,
       event_date: body.event_date,
       location: body.location || null,
-      max_attendees: body.max_attendees || null,
+      extra_dates: toExtraDates(body.extra_dates),
+      repeat_rule: toRepeatRule(body.repeat_rule),
+      pinned: body.pinned === true,
       image_urls: toImageUrls(body),
       rsvp_fields: Array.isArray(body.rsvp_fields) ? body.rsvp_fields : [],
       created_by: 'admin',
@@ -89,12 +113,36 @@ export async function PUT(request: Request) {
       description_es: description,
       event_date: body.event_date,
       location: body.location || null,
-      max_attendees: body.max_attendees || null,
+      extra_dates: toExtraDates(body.extra_dates),
+      repeat_rule: toRepeatRule(body.repeat_rule),
+      pinned: body.pinned === true,
       ...(body.image_urls !== undefined || body.image_url !== undefined
         ? { image_urls: toImageUrls(body) }
         : {}),
       ...(Array.isArray(body.rsvp_fields) ? { rsvp_fields: body.rsvp_fields } : {}),
     })
+    .eq('id', body.id)
+    .eq('organization_id', orgId)
+    .select()
+    .single();
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data);
+}
+
+/** Quick toggle from the list: pin or unpin an event. */
+export async function PATCH(request: Request) {
+  const { orgId } = await auth();
+  if (!orgId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const body = await request.json();
+  if (body.id === undefined || body.id === null) {
+    return NextResponse.json({ error: 'Missing id' }, { status: 400 });
+  }
+
+  const { data, error } = await getSupabaseAdmin()
+    .from('events')
+    .update({ pinned: body.pinned === true })
     .eq('id', body.id)
     .eq('organization_id', orgId)
     .select()

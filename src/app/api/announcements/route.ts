@@ -55,10 +55,69 @@ export async function POST(request: Request) {
       content_en: body.content || '',
       content_es: body.content || '',
       priority: body.priority || 'normal',
+      // 'post' = a regular bulletin post, not an announcement.
+      kind: body.kind === 'post' ? 'post' : 'announcement',
+      pinned: body.pinned === true,
       image_urls: toImageUrls(body),
       expires_at: body.expires_at || null,
       created_by: 'admin',
     }])
+    .select()
+    .single();
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data);
+}
+
+export async function PUT(request: Request) {
+  const { orgId } = await auth();
+  if (!orgId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const body = await request.json();
+  const title = body.title || body.title_en || '';
+  const content = body.content || body.content_en || '';
+  const { data, error } = await getSupabaseAdmin()
+    .from('announcements')
+    .update({
+      // Keep the legacy and bilingual columns in sync (the apps read *_en/*_es).
+      title,
+      title_en: title,
+      title_es: title,
+      content,
+      content_en: content,
+      content_es: content,
+      priority: body.priority || 'normal',
+      kind: body.kind === 'post' ? 'post' : 'announcement',
+      pinned: body.pinned === true,
+      expires_at: body.expires_at || null,
+      ...(body.image_urls !== undefined || body.image_url !== undefined
+        ? { image_urls: toImageUrls(body) }
+        : {}),
+    })
+    .eq('id', body.id)
+    .eq('organization_id', orgId)
+    .select()
+    .single();
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data);
+}
+
+/** Quick toggle from the list: pin or unpin an announcement or post. */
+export async function PATCH(request: Request) {
+  const { orgId } = await auth();
+  if (!orgId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const body = await request.json();
+  if (body.id === undefined || body.id === null) {
+    return NextResponse.json({ error: 'Missing id' }, { status: 400 });
+  }
+
+  const { data, error } = await getSupabaseAdmin()
+    .from('announcements')
+    .update({ pinned: body.pinned === true })
+    .eq('id', body.id)
+    .eq('organization_id', orgId)
     .select()
     .single();
 
