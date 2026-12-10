@@ -26,8 +26,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <MarketingNav />
       {/* The nav is sticky (not fixed), so no spacer is needed — it occupies
           normal flow just like it does on the marketing pages. */}
-      <main className="flex-1 px-3 pt-6 sm:pt-8">
-        <div className="panel max-w-7xl mx-auto px-4 py-6 sm:px-8 sm:py-8">
+      <main className="flex-1 px-2 pt-4 sm:px-3 sm:pt-8">
+        <div className="panel max-w-7xl mx-auto px-3 py-5 sm:px-8 sm:py-8">
           {children}
         </div>
       </main>

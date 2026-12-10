@@ -125,6 +125,8 @@
   html {
     /* Stop iOS Safari from auto-inflating text in landscape. */
     -webkit-text-size-adjust: 100%;
+    /* Anything too wide is cut off instead of shrinking the whole page on phones. */
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
