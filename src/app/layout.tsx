@@ -31,10 +31,13 @@ const clerkAppearance = {
   variables: {
     colorPrimary: "#14131c",
     colorBackground: "#f6f4f0",
-    colorText: "#14131c",
-    colorTextSecondary: "#4a4958",
-    colorInputBackground: "#ffffff",
-    colorInputText: "#14131c",
+    colorPrimaryForeground: "#f6f4f0",
+    colorForeground: "#14131c",
+    colorMutedForeground: "#4a4958",
+    colorInput: "#ffffff",
+    colorInputForeground: "#14131c",
+    colorDanger: "#b42318",
+    colorRing: "rgba(192, 96, 46, 0.35)",
     borderRadius: "1rem",
     fontFamily: "inherit",
   },
@@ -52,15 +55,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider appearance={clerkAppearance}>
-      <html lang="en">
-        <body
-          className={`${imbue.variable} ${geist.variable} ${geistMono.variable} font-sans antialiased text-[color:var(--foreground)]`}
+    <html lang="en">
+      <body
+        className={`${imbue.variable} ${geist.variable} ${geistMono.variable} font-sans antialiased text-[color:var(--foreground)]`}
+      >
+        <ClerkProvider
+          appearance={clerkAppearance}
+          signInUrl="/sign-in"
+          signUpUrl="/sign-up"
+          afterSignOutUrl="/"
         >
           <SwirlField />
           {children}
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }

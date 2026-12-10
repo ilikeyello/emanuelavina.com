@@ -1,6 +1,6 @@
 "use client";
 
-import { SignedIn, UserButton, OrganizationSwitcher } from "@clerk/nextjs";
+import { Show, UserButton, OrganizationSwitcher } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ScrambleLink from "./ScrambleLink";
@@ -20,7 +20,7 @@ export default function MarketingNav() {
       </nav>
       {/* On phones the church switcher gets its own row so the header never
           grows wider than the screen (which would make the phone zoom out). */}
-      <SignedIn>
+      <Show when="signed-in">
         <div className="flex w-full min-w-0 items-center justify-between gap-3 md:w-auto">
           <div className="min-w-0 overflow-hidden">
             <OrganizationSwitcher
@@ -28,9 +28,9 @@ export default function MarketingNav() {
               appearance={{ elements: { rootBox: "max-w-full", organizationSwitcherTrigger: "max-w-full" } }}
             />
           </div>
-          <UserButton afterSignOutUrl="/" />
+          <UserButton />
         </div>
-      </SignedIn>
+      </Show>
     </header>
   );
 }

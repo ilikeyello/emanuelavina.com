@@ -63,7 +63,12 @@ void main() {
 
 export default function SwirlField() {
   const pathname = usePathname() ?? "/";
-  const strength = pathname === "/" ? 1 : pathname.startsWith("/dashboard") || pathname.startsWith("/sign-in") ? 0.2 : 0.4;
+  const strength =
+    pathname === "/" || pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up")
+      ? 1
+      : pathname.startsWith("/dashboard")
+        ? 0.2
+        : 0.4;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const strengthRef = useRef(strength);
 

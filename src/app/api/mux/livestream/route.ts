@@ -5,8 +5,8 @@ import { getMux } from '@/lib/mux';
 
 // Mux's RTMP(S) ingest endpoint is the same for every stream; only the stream
 // key differs. Encoders (OBS, etc.) point here and authenticate with the key.
-export const MUX_RTMPS_URL = 'rtmps://global-live.mux.com:443/app';
-export const MUX_RTMP_URL = 'rtmp://global-live.mux.com:5222/app';
+const MUX_RTMPS_URL = 'rtmps://global-live.mux.com:443/app';
+const MUX_RTMP_URL = 'rtmp://global-live.mux.com:5222/app';
 
 /**
  * Creates a persistent Mux live stream and stores its stream key + playback id.
