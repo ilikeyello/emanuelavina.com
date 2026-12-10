@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import MarketingNav from "@/components/site/MarketingNav";
+import Footer from "@/components/site/Footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Emanuel Web Design",
@@ -7,10 +9,13 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 mt-20">
-      <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
+    <div className="flex min-h-screen flex-col">
+    <MarketingNav />
+    <main className="flex-1 px-3 py-10 sm:py-16">
+    <div className="panel mx-auto max-w-4xl px-6 py-10 sm:px-12">
+      <h1 className="page-title mb-8">Privacy Policy</h1>
       
-      <div className="prose prose-invert max-w-none text-[color:var(--muted-foreground)]">
+      <div className="max-w-none text-[color:var(--muted-foreground)]">
         <p className="mb-4">Last Updated: {new Date().toLocaleDateString()}</p>
         
         <h2 className="text-2xl font-semibold mt-8 mb-4 text-[color:var(--foreground)]">1. Introduction</h2>
@@ -57,6 +62,9 @@ export default function PrivacyPolicy() {
           If you have questions or comments about this policy, you may email us or contact us via our website at emanuelavina.com.
         </p>
       </div>
+    </div>
+    </main>
+    <Footer />
     </div>
   );
 }

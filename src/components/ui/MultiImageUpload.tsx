@@ -142,7 +142,7 @@ export default function MultiImageUpload({
         <div className="flex flex-wrap gap-3">
           {images.map((url, index) => (
             <div key={`${url}-${index}`} className="relative">
-              <div className="h-32 w-32 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+              <div className="h-32 w-32 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--muted)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={url} alt={`${label} ${index + 1}`} className="h-full w-full object-cover" />
               </div>
@@ -170,7 +170,7 @@ export default function MultiImageUpload({
                     type="button"
                     onClick={() => move(index, -1)}
                     disabled={index === 0}
-                    className="rounded border border-gray-200 p-1 text-gray-600 hover:bg-gray-50 disabled:opacity-30"
+                    className="rounded border border-[color:var(--border)] p-1 text-[color:var(--foreground)] hover:bg-[color:var(--muted)] disabled:opacity-30"
                     aria-label={`Move photo ${index + 1} earlier`}
                   >
                     <ArrowLeft className="h-3 w-3" />
@@ -179,7 +179,7 @@ export default function MultiImageUpload({
                     type="button"
                     onClick={() => move(index, 1)}
                     disabled={index === images.length - 1}
-                    className="rounded border border-gray-200 p-1 text-gray-600 hover:bg-gray-50 disabled:opacity-30"
+                    className="rounded border border-[color:var(--border)] p-1 text-[color:var(--foreground)] hover:bg-[color:var(--muted)] disabled:opacity-30"
                     aria-label={`Move photo ${index + 1} later`}
                   >
                     <ArrowRight className="h-3 w-3" />
@@ -206,7 +206,7 @@ export default function MultiImageUpload({
             : 'Upload photos'}
       </Button>
 
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-[color:var(--muted-foreground)]">
         {images.length > 1
           ? `${images.length} photos — they'll appear as a swipeable carousel in the app. The first is the cover.`
           : 'Select several at once. Multiple photos become a swipeable carousel in the app.'}{' '}

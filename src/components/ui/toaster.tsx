@@ -14,8 +14,8 @@ export function Toaster() {
             key={id}
             className="group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full"
             style={{
-              backgroundColor: props.variant === "destructive" ? "#ef4444" : "#ffffff",
-              color: props.variant === "destructive" ? "#ffffff" : "#000000",
+              backgroundColor: props.variant === "destructive" ? "#a3213a" : "#f6f4f0",
+              color: props.variant === "destructive" ? "#ffffff" : "#14131c",
               marginBottom: "0.5rem",
             }}
           >
@@ -29,7 +29,7 @@ export function Toaster() {
               onClick={() => dismiss(id)}
               className="absolute right-2 top-2 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2"
               style={{
-                color: props.variant === "destructive" ? "#ffffff" : "#000000",
+                color: props.variant === "destructive" ? "#ffffff" : "#14131c",
               }}
             >
               <X className="h-4 w-4" />

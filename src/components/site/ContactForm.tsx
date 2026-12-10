@@ -48,8 +48,8 @@ export function ContactForm() {
   if (status === 'success') {
     return (
       <div className="text-center space-y-4 p-8">
-        <h3 className="text-2xl font-serif font-semibold text-[color:var(--foreground)]">Thank you!</h3>
-        <p className="text-[color:var(--muted-foreground)]">Your message has been sent. I’ll get back to you within one business day.</p>
+        <h3 className="text-2xl font-bold">Message sent</h3>
+        <p className="text-[color:var(--muted-foreground)]">Your message has been sent. I’ll get back to you soon.</p>
       </div>
     );
   }
@@ -65,7 +65,7 @@ export function ContactForm() {
             required
             value={formData.name}
             onChange={handleChange}
-            className="rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-3 text-[color:var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[color:var(--primary)]"
+            className="field"
             placeholder="Full name"
             disabled={isPending}
           />
@@ -78,7 +78,7 @@ export function ContactForm() {
             required
             value={formData.email}
             onChange={handleChange}
-            className="rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-3 text-[color:var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[color:var(--primary)]"
+            className="field"
             placeholder="you@example.com"
             disabled={isPending}
           />
@@ -86,28 +86,28 @@ export function ContactForm() {
       </div>
 
       <label className="flex flex-col gap-2 text-sm font-semibold text-[color:var(--foreground)]">
-        Church name & location
+        Church or organization (optional)
         <input
           type="text"
           name="church"
           value={formData.church}
           onChange={handleChange}
-          className="rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-3 text-[color:var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[color:var(--primary)]"
-          placeholder="Church name – City, State"
+          className="field"
+          placeholder="Name and city"
           disabled={isPending}
         />
       </label>
 
       <label className="flex flex-col gap-2 text-sm font-semibold text-[color:var(--foreground)]">
-        Project goals / message
+        Message
         <textarea
           name="message"
           required
           rows={5}
           value={formData.message}
           onChange={handleChange}
-          className="rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-3 text-[color:var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[color:var(--primary)]"
-          placeholder="Share your goals: visitors, giving, livestreams, events, timelines, and any current site."
+          className="field"
+          placeholder="What’s on your mind?"
           disabled={isPending}
         />
       </label>
@@ -116,19 +116,19 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex min-w-[150px] items-center justify-center px-6 py-3 rounded-full bg-[color:var(--primary)] text-[color:var(--primary-foreground)] text-base font-semibold shadow-[0_14px_32px_rgba(0,0,0,0.3)] ring-1 ring-[color:var(--primary)]/65 transition hover:bg-[color:var(--primary)]/90 hover:shadow-[0_16px_34px_rgba(0,0,0,0.32)] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn btn-solid min-w-[150px] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? 'Sending...' : 'Send message'}
         </button>
         <Link
           href="mailto:contact@emanuelavina.com"
-          className="text-sm font-semibold text-[color:var(--muted-foreground)] hover:text-[color:var(--primary)] transition"
+          className="text-sm font-semibold underline decoration-black/20 underline-offset-4 hover:decoration-[color:var(--primary)]"
         >
           or email directly
         </Link>
       </div>
       {status === 'error' && (
-        <p className="text-sm text-red-600">Failed to send message. Please try again or email directly.</p>
+        <p className="text-sm text-[color:var(--destructive)]">Failed to send message. Please try again or email directly.</p>
       )}
     </form>
   );

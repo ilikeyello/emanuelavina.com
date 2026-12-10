@@ -22,12 +22,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     // Same shell as every marketing page: nav, flex-1 main, footer. This is
     // what makes the portal read as part of the same site.
-    <div className="min-h-screen flex flex-col bg-[color:var(--background)] text-[color:var(--foreground)]">
+    <div className="min-h-screen flex flex-col">
       <MarketingNav />
       {/* The nav is sticky (not fixed), so no spacer is needed — it occupies
           normal flow just like it does on the marketing pages. */}
-      <main className="flex-1 pt-6 pb-12 sm:pt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 px-3 pt-6 sm:pt-8">
+        <div className="panel max-w-7xl mx-auto px-4 py-6 sm:px-8 sm:py-8">
           {children}
         </div>
       </main>

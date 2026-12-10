@@ -23,7 +23,7 @@ const TabsList = React.forwardRef<
     className={cn(
       // justify-start (not center) is deliberate: a centered flex row that
       // overflows clips its own left edge and the first tab becomes unreachable.
-      "flex w-full items-center justify-start gap-1 overflow-x-auto no-scrollbar rounded-md bg-[color:var(--muted)] p-1 text-[color:var(--muted-foreground)]",
+      "flex w-full items-center justify-start gap-1 overflow-x-auto no-scrollbar rounded-full bg-[color:var(--muted)] p-1 text-[color:var(--muted-foreground)]",
       className
     )}
     {...props}
@@ -38,10 +38,10 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3 py-2 text-sm font-medium transition-all lg:flex-1",
+      "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all lg:flex-1",
       "ring-offset-[color:var(--background)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2",
       "disabled:pointer-events-none disabled:opacity-50",
-      "data-[state=active]:bg-[color:var(--card)] data-[state=active]:text-[color:var(--foreground)] data-[state=active]:shadow-sm",
+      "data-[state=active]:bg-[color:var(--primary)] data-[state=active]:text-[color:var(--primary-foreground)] data-[state=active]:shadow-sm",
       className
     )}
     {...props}

@@ -84,7 +84,7 @@ export default function ImageUpload({ value, onChange, label = 'Featured image' 
 
       {value ? (
         <div className="relative inline-block">
-          <div className="aspect-video w-72 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+          <div className="aspect-video w-72 overflow-hidden rounded-lg border border-[color:var(--border)] bg-[color:var(--muted)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={value}
@@ -113,7 +113,7 @@ export default function ImageUpload({ value, onChange, label = 'Featured image' 
           {isUploading ? 'Uploading…' : 'Upload image'}
         </Button>
       )}
-      <p className="text-xs text-gray-400">JPG, PNG, GIF or WEBP. Up to 10MB — large images are compressed automatically.</p>
+      <p className="text-xs text-[color:var(--muted-foreground)]">JPG, PNG, GIF or WEBP. Up to 10MB — large images are compressed automatically.</p>
     </div>
   );
 }

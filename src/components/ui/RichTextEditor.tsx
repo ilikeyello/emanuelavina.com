@@ -96,11 +96,11 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
   }
 
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden">
+    <div className="border border-[color:var(--border)] rounded-lg overflow-hidden">
       {/* Toolbar */}
-      <div className="border-b border-gray-200 p-2 flex flex-wrap gap-1 bg-gray-50">
+      <div className="border-b border-[color:var(--border)] p-2 flex flex-wrap gap-1 bg-[color:var(--muted)]">
         {/* Text Style */}
-        <div className="flex gap-1 border-r border-gray-300 pr-2">
+        <div className="flex gap-1 border-r border-[color:var(--border)] pr-2">
           <Button
             type="button"
             variant={editor.isActive('bold') ? 'default' : 'ghost'}
@@ -128,7 +128,7 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
         </div>
 
         {/* Headings */}
-        <div className="flex gap-1 border-r border-gray-300 pr-2">
+        <div className="flex gap-1 border-r border-[color:var(--border)] pr-2">
           <Button
             type="button"
             variant={editor.isActive('heading', { level: 1 }) ? 'default' : 'ghost'}
@@ -156,7 +156,7 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
         </div>
 
         {/* Lists */}
-        <div className="flex gap-1 border-r border-gray-300 pr-2">
+        <div className="flex gap-1 border-r border-[color:var(--border)] pr-2">
           <Button
             type="button"
             variant={editor.isActive('bulletList') ? 'default' : 'ghost'}
@@ -176,7 +176,7 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
         </div>
 
         {/* Media & Links */}
-        <div className="flex gap-1 border-r border-gray-300 pr-2">
+        <div className="flex gap-1 border-r border-[color:var(--border)] pr-2">
           <Button
             type="button"
             variant={editor.isActive('link') ? 'default' : 'ghost'}

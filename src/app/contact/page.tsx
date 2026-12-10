@@ -3,31 +3,25 @@ import Footer from "@/components/site/Footer";
 import { ContactForm } from "@/components/site/ContactForm";
 
 export const metadata = {
-  title: "Contact | Emanuel Web Design",
-  description: "Reach Emanuel Avina to plan your church website, content, and client portal onboarding.",
+  title: "Say hello | Emanuel Avina",
+  description: "Send Emanuel Avina a message.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[color:var(--background)] text-[color:var(--foreground)]">
+    <div className="flex min-h-screen flex-col">
       <MarketingNav />
-
-      <main className="flex-1">
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-          <div className="space-y-4 text-center max-w-3xl mx-auto">
-            <p className="text-sm uppercase tracking-[0.2em] text-[color:var(--muted-foreground)]">Contact</p>
-            <h1 className="text-3xl sm:text-5xl font-serif font-bold leading-tight">Let’s plan your build.</h1>
-            <p className="text-lg text-[color:var(--muted-foreground)] max-w-3xl mx-auto">
-              Tell me about your church and the site you need. I’ll reply within one business day with next steps.
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto rounded-3xl border border-[color:var(--border)] bg-[color:var(--card)]/85 p-6 sm:p-8 shadow-sm">
+      <main className="flex-1 px-3 py-10 sm:py-16">
+        <div className="panel mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-12">
+          <h1 className="page-title">Say hello</h1>
+          <p className="mt-4 max-w-xl text-lg text-[color:var(--muted-foreground)]">
+            Ask about something I’ve made, share an idea, or just introduce yourself.
+          </p>
+          <div className="mt-9">
             <ContactForm />
           </div>
-        </section>
+        </div>
       </main>
-
       <Footer />
     </div>
   );

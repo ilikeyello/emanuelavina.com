@@ -32,7 +32,7 @@ export default async function ClientPortalPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-[color:var(--foreground)]">Client Portal</h1>
+        <h1 className="page-title">Client portal</h1>
         <p className="mt-1 text-sm sm:text-base text-[color:var(--muted-foreground)]">Manage your church site, content, and project tasks.</p>
       </div>
       <ClientPortalTabs orgId={orgId} />
